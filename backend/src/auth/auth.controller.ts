@@ -2,6 +2,7 @@ import { Controller, Post, Body, Get, UseGuards, Request, HttpCode } from '@nest
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard';
 import { LoginDto } from './dto/login.dto';
+import { JwtPayload } from './jwt.strategy';
 
 @Controller('auth')
 export class AuthController {
@@ -13,7 +14,7 @@ export class AuthController {
 
   @Get('me')
   @UseGuards(JwtAuthGuard)
-  me(@Request() req: any) {
+  me(@Request() req: { user: JwtPayload }) {
     const u = req.user;
     return { id: u.id, email: u.email, name: u.name, role: u.role };
   }

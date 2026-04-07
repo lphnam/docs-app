@@ -24,7 +24,7 @@ import { DocComment } from './doc-comments/entities/doc-comment.entity';
         password: config.get('DB_PASSWORD') || '',
         database: config.get('DB_NAME') || 'docs_app',
         entities: [User, Epic, Sprint, Label, Ticket, TicketComment, TicketActivity, DocComment],
-        synchronize: true,
+        synchronize: config.get('NODE_ENV') !== 'production',
         logging: false,
       }),
     }),
