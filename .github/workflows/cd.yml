@@ -1,0 +1,75 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy to Local Docker Host
+    runs-on: [self-hosted, local, docker]
+
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+
+      - name: Tag current images as previous (for rollback)
+        run: |
+          docker tag docs-app-backend:latest docs-app-backend:previous 2>/dev/null || true
+          docker tag docs-app-frontend:latest docs-app-frontend:previous 2>/dev/null || true
+
+      - name: Write backend .env from secrets
+        run: |
+          cat > backend/.env << 'ENVEOF'
+          DB_HOST=localhost
+          DB_PORT=5432
+          DB_NAME=docs_app
+          DB_USER=postgres
+          DB_PASSWORD=${{ secrets.DB_PASSWORD }}
+          JWT_SECRET=${{ secrets.JWT_SECRET }}
+          JWT_EXPIRY=15m
+          REFRESH_TOKEN_EXPIRY=7d
+          FRONTEND_URL=http://localhost:5173
+          ADMIN_EMAIL=${{ secrets.ADMIN_EMAIL }}
+          ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}
+          ENVEOF
+
+      - name: Write frontend .env from secrets
+        run: |
+          cat > frontend/.env << 'ENVEOF'
+          VITE_API_URL=http://localhost:3000
+          ENVEOF
+
+      - name: Build images
+        run: docker compose -f docker/docker-compose.yml build --pull
+
+      - name: Tag images with git SHA
+        run: |
+          docker tag docs-app-backend:latest docs-app-backend:${{ github.sha }}
+          docker tag docs-app-frontend:latest docs-app-frontend:${{ github.sha }}
+
+      - name: Deploy
+        run: docker compose -f docker/docker-compose.yml up -d
+
+      - name: Health check
+        run: |
+          for i in $(seq 1 5); do
+            if curl -sf http://localhost:3000/api/health; then
+              echo "Health check passed"
+              exit 0
+            fi
+            echo "Attempt $i failed, retrying in 3s..."
+            sleep 3
+          done
+          echo "Health check failed after 5 attempts"
+          exit 1
+
+      - name: Rollback on failure
+        if: failure()
+        run: |
+          echo "Rolling back to previous image..."
+          docker tag docs-app-backend:previous docs-app-backend:latest 2>/dev/null || true
+          docker tag docs-app-frontend:previous docs-app-frontend:latest 2>/dev/null || true
+          docker compose -f docker/docker-compose.yml up -d
+          echo "Rollback complete"
