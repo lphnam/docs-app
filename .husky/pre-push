@@ -1,0 +1,13 @@
+#!/bin/sh
+
+# Type-check backend if it exists
+if [ -f "backend/tsconfig.json" ]; then
+  echo "Type-checking backend..."
+  cd backend && pnpm exec tsc --noEmit && cd ..
+fi
+
+# Type-check frontend if it exists
+if [ -f "frontend/tsconfig.json" ]; then
+  echo "Type-checking frontend..."
+  cd frontend && pnpm exec tsc --noEmit && cd ..
+fi
