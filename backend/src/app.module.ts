@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthModule } from './auth/auth.module';
 import { User } from './users/entities/user.entity';
 import { Epic } from './epics/entities/epic.entity';
 import { Sprint } from './sprints/entities/sprint.entity';
@@ -27,6 +28,7 @@ import { DocComment } from './doc-comments/entities/doc-comment.entity';
         logging: false,
       }),
     }),
+    AuthModule,
   ],
 })
 export class AppModule {}
