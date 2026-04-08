@@ -1,12 +1,12 @@
 import { NavLink, useLocation } from 'react-router-dom';
-import { FileText, LayoutKanban, List, Zap, GitBranch, LogOut } from 'lucide-react';
+import { FileText, Kanban, List, Zap, GitBranch, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
 
 const projectLinks = [
-  { to: '/board', label: 'Board', icon: LayoutKanban },
+  { to: '/board', label: 'Board', icon: Kanban },
   { to: '/backlog', label: 'Backlog', icon: List },
   { to: '/sprints', label: 'Sprints', icon: GitBranch },
   { to: '/epics', label: 'Epics', icon: Zap },
