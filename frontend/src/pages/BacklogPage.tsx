@@ -18,7 +18,7 @@ const STATUS_LABEL: Record<Ticket['status'], string> = {
 };
 
 export function BacklogPage() {
-  const { tickets } = useTickets();
+  const { tickets, isLoading } = useTickets();
   const { epics } = useEpics();
   const navigate = useNavigate();
   const [showForm, setShowForm] = useState(false);
@@ -74,7 +74,7 @@ export function BacklogPage() {
             <div className="border rounded-md divide-y">{noEpicTickets.map(renderTicket)}</div>
           </div>
         )}
-        {(tickets ?? []).length === 0 && (
+        {!isLoading && (tickets ?? []).length === 0 && (
           <div className="text-center py-12 text-muted-foreground">
             <p className="mb-3">No tickets yet.</p>
             <Button size="sm" onClick={() => setShowForm(true)}>

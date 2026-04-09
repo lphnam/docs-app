@@ -11,9 +11,10 @@ import { formatDate } from '@/lib/utils';
 export function TicketPage() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { data: ticket, isLoading } = useTicket(id!);
-  const { comments, addComment } = useTicketComments(id!);
-  const { data: activity } = useTicketActivity(id!);
+  if (!id) return null;
+  const { data: ticket, isLoading } = useTicket(id);
+  const { comments, addComment } = useTicketComments(id);
+  const { data: activity } = useTicketActivity(id);
   const [commentBody, setCommentBody] = useState('');
 
   if (isLoading) {

@@ -15,6 +15,8 @@ interface TicketDetailProps {
   activity: TicketActivity[];
 }
 
+const toStr = (v: unknown) => (typeof v === 'string' ? v : String(v ?? ''));
+
 export function TicketDetail({ ticket, activity }: TicketDetailProps) {
   const { updateTicket } = useTickets();
   const { epics } = useEpics();
@@ -122,8 +124,8 @@ export function TicketDetail({ ticket, activity }: TicketDetailProps) {
                 <div key={a.id} className="text-xs text-muted-foreground">
                   <span className="font-medium text-foreground">{a.actor.name ?? a.actor.email}</span>{' '}
                   {a.type === 'created' && 'created this ticket'}
-                  {a.type === 'status_changed' && `changed status to ${(a.payload as Record<string, string>).to}`}
-                  {a.type === 'assigned' && `assigned to ${(a.payload as Record<string, string>).assignee}`}
+                  {a.type === 'status_changed' && `changed status to ${toStr(a.payload['to'])}`}
+                  {a.type === 'assigned' && `assigned to ${toStr(a.payload['assignee'])}`}
                   {a.type === 'commented' && 'added a comment'}
                   {!['created', 'status_changed', 'assigned', 'commented'].includes(a.type) && a.type}
                   <span className="ml-1">{formatDate(a.createdAt)}</span>

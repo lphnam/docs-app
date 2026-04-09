@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTickets } from '@/hooks/useTickets';
 import { useEpics } from '@/hooks/useEpics';
 import { useSprints } from '@/hooks/useSprints';
@@ -31,6 +31,15 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
   const [priority, setPriority] = useState<TicketPriority>(ticket?.priority ?? 'medium');
   const [epicId, setEpicId] = useState(ticket?.epic?.id ?? '');
   const [sprintId, setSprintId] = useState(ticket?.sprint?.id ?? '');
+
+  useEffect(() => {
+    setTitle(ticket?.title ?? '');
+    setDescription(ticket?.description ?? '');
+    setStatus(ticket?.status ?? 'backlog');
+    setPriority(ticket?.priority ?? 'medium');
+    setEpicId(ticket?.epic?.id ?? '');
+    setSprintId(ticket?.sprint?.id ?? '');
+  }, [ticket?.id]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
