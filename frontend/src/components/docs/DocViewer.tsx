@@ -15,7 +15,7 @@ const components: Components = {
   code({ className, children }) {
     const match = /language-(\w+)/.exec(className || '');
     const code = String(children).replace(/\n$/, '');
-    if (match && !className?.includes('inline')) {
+    if (match) {
       return <CodeBlock code={code} lang={match[1]} />;
     }
     return (
@@ -24,7 +24,7 @@ const components: Components = {
       </code>
     );
   },
-  h1: ({ children }) => <h1 className="text-3xl font-bold mt-8 mb-4 pb-2 border-b">{children}</h1>,
+  h1: ({ children, ...props }) => <h1 {...props} className="text-3xl font-bold mt-8 mb-4 pb-2 border-b">{children}</h1>,
   h2: ({ children, ...props }) => <h2 {...props} className="text-2xl font-semibold mt-8 mb-3 pb-1 border-b">{children}</h2>,
   h3: ({ children, ...props }) => <h3 {...props} className="text-xl font-semibold mt-6 mb-2">{children}</h3>,
   h4: ({ children, ...props }) => <h4 {...props} className="text-lg font-semibold mt-4 mb-2">{children}</h4>,

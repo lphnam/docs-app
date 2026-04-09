@@ -8,15 +8,34 @@ interface CodeBlockProps {
   lang: string;
 }
 
+function useTheme(): 'github-dark' | 'github-light' {
+  const [isDark, setIsDark] = useState(() =>
+    document.documentElement.classList.contains('dark'),
+  );
+
+  useEffect(() => {
+    const observer = new MutationObserver(() => {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return isDark ? 'github-dark' : 'github-light';
+}
+
 export function CodeBlock({ code, lang }: CodeBlockProps) {
+  const theme = useTheme();
   const [html, setHtml] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const isDark = document.documentElement.classList.contains('dark');
-  const theme = isDark ? 'github-dark' : 'github-light';
-
   useEffect(() => {
-    codeToHtml(code, lang || 'text', theme).then(setHtml);
+    codeToHtml(code, lang || 'text', theme).then(setHtml).catch(() => {
+      // Leave the fallback <pre> visible on error
+    });
   }, [code, lang, theme]);
 
   const handleCopy = async () => {
