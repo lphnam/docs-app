@@ -35,11 +35,15 @@ describe('useDocs', () => {
     expect(result.current.tree![0].name).toBe('intro.md');
   });
 
-  it('falls back to mock tree when API fails', async () => {
+  it('returns mock tree when API fails', async () => {
     vi.mocked(docsApi.getTree).mockRejectedValue(new Error('Network error'));
+
     const { result } = renderHook(() => useDocs(), { wrapper });
-    await waitFor(() => expect(result.current.tree).toBeDefined());
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.tree).toBeDefined();
     expect(result.current.tree!.length).toBeGreaterThan(0);
+    expect(result.current.tree![0]).toHaveProperty('name');
+    expect(result.current.tree![0]).toHaveProperty('type');
   });
 });
 
@@ -57,5 +61,14 @@ describe('useDocContent', () => {
     const { result } = renderHook(() => useDocContent(''), { wrapper });
     expect(result.current.content).toBeUndefined();
     expect(vi.mocked(docsApi.getContent)).not.toHaveBeenCalled();
+  });
+
+  it('returns mock content when API fails', async () => {
+    vi.mocked(docsApi.getContent).mockRejectedValue(new Error('Network error'));
+
+    const { result } = renderHook(() => useDocContent('some/path.md'), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.content).toBeDefined();
+    expect(result.current.content!.content).toBeTruthy();
   });
 });

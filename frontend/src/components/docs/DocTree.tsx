@@ -19,7 +19,7 @@ function DocTreeNode({ node, depth = 0 }: DocTreeNodeProps) {
   );
   const isActive = node.type === 'file' && node.path === currentPath;
 
-  const label = node.name.replace(/\.md$/, '').replace(/^\d+-/, '').replace(/-/g, ' ');
+  const label = node.name.replace(/\.md$/, '').replace(/^(\d+[-.])+/, '').replace(/-/g, ' ');
 
   if (node.type === 'file') {
     return (
