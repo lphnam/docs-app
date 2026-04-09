@@ -19,9 +19,8 @@ function DocTreeNode({ node, depth = 0 }: DocTreeNodeProps) {
   );
   const isActive = node.type === 'file' && node.path === currentPath;
 
-  const label = node.name.replace(/\.md$/, '').replace(/^(\d+[-.])+/, '').replace(/-/g, ' ');
-
   if (node.type === 'file') {
+    const label = node.name.replace(/\.md$/, '').replace(/^(\d+[-.])+/, '').replace(/-/g, ' ');
     return (
       <button
         onClick={() => navigate(`/docs/${encodeURIComponent(node.path)}`)}
@@ -38,6 +37,7 @@ function DocTreeNode({ node, depth = 0 }: DocTreeNodeProps) {
     );
   }
 
+  const label = node.name.replace(/^(\d+[-.])+/, '').replace(/-/g, ' ');
   return (
     <div>
       <button
