@@ -23,7 +23,12 @@ export function useAuth() {
 
   const logout = () => {
     localStorage.removeItem('access_token');
-    queryClient.clear();
+    // setQueryData triggers a synchronous observer update so ProtectedRoute
+    // re-renders immediately with user=undefined and navigates to /login.
+    // queryClient.clear() alone is delayed and leaves the old cached user
+    // visible until the next render cycle.
+    queryClient.setQueryData(['me'], undefined);
+    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
   };
 
   return {
