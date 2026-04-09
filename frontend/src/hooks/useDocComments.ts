@@ -5,7 +5,7 @@ import type { CreateDocCommentInput } from '@/types';
 export function useDocComments(filePath: string) {
   const queryClient = useQueryClient();
 
-  const { data: comments, isLoading } = useQuery({
+  const { data: comments, isLoading, error } = useQuery({
     queryKey: ['doc-comments', filePath],
     queryFn: () => docCommentsApi.getByFilePath(filePath),
     enabled: !!filePath,
@@ -22,8 +22,8 @@ export function useDocComments(filePath: string) {
   });
 
   return {
-    comments,
-    isLoading,
+    comments: error ? [] : comments,
+    isLoading: isLoading && !error,
     addComment: addMutation.mutate,
     resolveComment: resolveMutation.mutate,
   };
