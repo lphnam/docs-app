@@ -1,4 +1,4 @@
-import { Injectable, BadRequestException } from '@nestjs/common';
+import { Injectable, BadRequestException, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import * as fs from 'fs';
 import * as path from 'path';
@@ -41,11 +41,12 @@ export class DocsService {
 
   getContent(filePath: string): string {
     const resolved = path.resolve(this.docsPath, filePath);
-    if (!resolved.startsWith(path.resolve(this.docsPath))) {
+    const base = path.resolve(this.docsPath);
+    if (resolved !== base && !resolved.startsWith(base + path.sep)) {
       throw new BadRequestException('Invalid path');
     }
     if (!fs.existsSync(resolved)) {
-      throw new BadRequestException('File not found');
+      throw new NotFoundException('File not found');
     }
     return fs.readFileSync(resolved, 'utf-8');
   }

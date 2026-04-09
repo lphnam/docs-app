@@ -43,4 +43,11 @@ describe('DocsService', () => {
   it('getContent rejects path traversal', () => {
     expect(() => service.getContent('../etc/passwd')).toThrow();
   });
+
+  it('getContent rejects sibling-directory path traversal', () => {
+    // A path that resolves to a sibling dir sharing the docsPath prefix
+    // e.g. if docsPath=/tmp/docs-svc-testXXX, tries /tmp/docs-svc-testXXX-evil/file
+    const siblingPath = '../' + path.basename(tmpDir) + '-evil/file.md';
+    expect(() => service.getContent(siblingPath)).toThrow();
+  });
 });
