@@ -61,10 +61,10 @@ export function TicketDetail({ ticket, activity }: TicketDetailProps) {
 
         <div className="space-y-1.5">
           <Label className="text-xs text-muted-foreground uppercase tracking-wider">Epic</Label>
-          <Select value={ticket.epic?.id ?? ''} onValueChange={(v) => update({ epicId: v || undefined })}>
+          <Select value={ticket.epic?.id ?? '__none__'} onValueChange={(v) => update({ epicId: v === '__none__' ? undefined : v })}>
             <SelectTrigger className="h-8 text-sm"><SelectValue placeholder="None" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="">None</SelectItem>
+              <SelectItem value="__none__">None</SelectItem>
               {(epics ?? []).map((e) => (
                 <SelectItem key={e.id} value={e.id}>{e.title}</SelectItem>
               ))}
@@ -74,10 +74,10 @@ export function TicketDetail({ ticket, activity }: TicketDetailProps) {
 
         <div className="space-y-1.5">
           <Label className="text-xs text-muted-foreground uppercase tracking-wider">Sprint</Label>
-          <Select value={ticket.sprint?.id ?? ''} onValueChange={(v) => update({ sprintId: v || undefined })}>
+          <Select value={ticket.sprint?.id ?? '__none__'} onValueChange={(v) => update({ sprintId: v === '__none__' ? undefined : v })}>
             <SelectTrigger className="h-8 text-sm"><SelectValue placeholder="None" /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="">None</SelectItem>
+              <SelectItem value="__none__">None</SelectItem>
               {(sprints ?? []).map((s) => (
                 <SelectItem key={s.id} value={s.id}>{s.title}</SelectItem>
               ))}

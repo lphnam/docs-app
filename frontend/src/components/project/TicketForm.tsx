@@ -29,16 +29,16 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
   const [description, setDescription] = useState(ticket?.description ?? '');
   const [status, setStatus] = useState<TicketStatus>(ticket?.status ?? 'backlog');
   const [priority, setPriority] = useState<TicketPriority>(ticket?.priority ?? 'medium');
-  const [epicId, setEpicId] = useState(ticket?.epic?.id ?? '');
-  const [sprintId, setSprintId] = useState(ticket?.sprint?.id ?? '');
+  const [epicId, setEpicId] = useState(ticket?.epic?.id ?? '__none__');
+  const [sprintId, setSprintId] = useState(ticket?.sprint?.id ?? '__none__');
 
   useEffect(() => {
     setTitle(ticket?.title ?? '');
     setDescription(ticket?.description ?? '');
     setStatus(ticket?.status ?? 'backlog');
     setPriority(ticket?.priority ?? 'medium');
-    setEpicId(ticket?.epic?.id ?? '');
-    setSprintId(ticket?.sprint?.id ?? '');
+    setEpicId(ticket?.epic?.id ?? '__none__');
+    setSprintId(ticket?.sprint?.id ?? '__none__');
   }, [ticket?.id]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -52,8 +52,8 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
         description: description.trim() || undefined,
         status,
         priority,
-        epicId: epicId || undefined,
-        sprintId: sprintId || undefined,
+        epicId: epicId === '__none__' ? undefined : epicId,
+        sprintId: sprintId === '__none__' ? undefined : sprintId,
       };
       updateTicket(input, { onSuccess: onClose });
     } else {
@@ -62,8 +62,8 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
         description: description.trim() || undefined,
         status,
         priority,
-        epicId: epicId || undefined,
-        sprintId: sprintId || undefined,
+        epicId: epicId === '__none__' ? undefined : epicId,
+        sprintId: sprintId === '__none__' ? undefined : sprintId,
       };
       createTicket(input, { onSuccess: onClose });
     }
@@ -116,7 +116,7 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
               <Select value={epicId} onValueChange={setEpicId}>
                 <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">None</SelectItem>
+                  <SelectItem value="__none__">None</SelectItem>
                   {(epics ?? []).map((e) => (
                     <SelectItem key={e.id} value={e.id}>{e.title}</SelectItem>
                   ))}
@@ -128,7 +128,7 @@ export function TicketForm({ open, onClose, ticket }: TicketFormProps) {
               <Select value={sprintId} onValueChange={setSprintId}>
                 <SelectTrigger><SelectValue placeholder="None" /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="">None</SelectItem>
+                  <SelectItem value="__none__">None</SelectItem>
                   {(sprints ?? []).map((s) => (
                     <SelectItem key={s.id} value={s.id}>{s.title}</SelectItem>
                   ))}
