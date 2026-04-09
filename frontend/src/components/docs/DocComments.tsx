@@ -13,10 +13,9 @@ interface DocCommentItemProps {
   onResolve: (id: string) => void;
   onReply: (parentId: string) => void;
   replies: DocComment[];
-  currentUserId?: string;
 }
 
-function DocCommentItem({ comment, onResolve, onReply, replies, currentUserId: _currentUserId }: DocCommentItemProps) {
+function DocCommentItem({ comment, onResolve, onReply, replies }: DocCommentItemProps) {
   return (
     <div className={`p-3 rounded-md border ${comment.resolved ? 'opacity-50' : 'bg-card'}`}>
       <div className="flex items-start justify-between gap-2">
@@ -55,12 +54,14 @@ function DocCommentItem({ comment, onResolve, onReply, replies, currentUserId: _
         </div>
       )}
       {!comment.resolved && (
-        <button
-          className="mt-2 text-xs text-muted-foreground hover:text-foreground flex items-center gap-1"
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-2 h-auto px-0 py-0 text-xs text-muted-foreground hover:text-foreground hover:bg-transparent flex items-center gap-1"
           onClick={() => onReply(comment.id)}
         >
           <MessageSquare className="h-3 w-3" /> Reply
-        </button>
+        </Button>
       )}
     </div>
   );
@@ -114,12 +115,14 @@ export function DocComments({ filePath }: DocCommentsProps) {
           )}
         </h3>
         {threads.some((c) => c.resolved) && (
-          <button
-            className="text-xs text-muted-foreground hover:text-foreground"
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-auto p-0 text-xs text-muted-foreground hover:text-foreground hover:bg-transparent"
             onClick={() => setShowResolved((v) => !v)}
           >
             {showResolved ? 'Hide resolved' : 'Show resolved'}
-          </button>
+          </Button>
         )}
       </div>
 
@@ -134,7 +137,6 @@ export function DocComments({ filePath }: DocCommentsProps) {
             onResolve={resolveComment}
             onReply={(id) => setReplyToId(id)}
             replies={getReplies(comment.id)}
-            currentUserId={user?.id}
           />
         ))}
       </div>
@@ -144,7 +146,14 @@ export function DocComments({ filePath }: DocCommentsProps) {
           <div className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
             <CornerDownRight className="h-3 w-3" />
             Replying to a comment
-            <button className="underline" onClick={() => setReplyToId(null)}>cancel</button>
+            <Button
+              variant="link"
+              size="sm"
+              className="h-auto p-0 text-xs"
+              onClick={() => setReplyToId(null)}
+            >
+              cancel
+            </Button>
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-2">
