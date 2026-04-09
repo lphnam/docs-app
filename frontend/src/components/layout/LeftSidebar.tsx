@@ -3,6 +3,7 @@ import { FileText, Kanban, List, Zap, GitBranch, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from './ThemeToggle';
+import { SearchBar } from './SearchBar';
 import { useAuth } from '@/hooks/useAuth';
 import { useDocs } from '@/hooks/useDocs';
 import { DocTree } from '@/components/docs/DocTree';
@@ -26,6 +27,11 @@ export function LeftSidebar() {
       <div className="px-3 mb-4 flex items-center justify-between">
         <span className="font-bold text-sm tracking-tight">docs-app</span>
         <ThemeToggle />
+      </div>
+
+      {/* Search */}
+      <div className="px-3 mb-3">
+        <SearchBar />
       </div>
 
       {/* Docs section */}

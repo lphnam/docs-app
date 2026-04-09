@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { DocComment } from './entities/doc-comment.entity';
@@ -14,11 +14,14 @@ export class DocCommentsService {
   }
 
   findByFilePath(filePath: string) {
+    if (!filePath) throw new BadRequestException('filePath is required');
     return this.repo.find({ where: { filePath }, order: { createdAt: 'ASC' } });
   }
 
   async resolve(id: string) {
     await this.repo.update(id, { resolved: true });
-    return this.repo.findOne({ where: { id } });
+    const comment = await this.repo.findOne({ where: { id } });
+    if (!comment) throw new NotFoundException(`DocComment ${id} not found`);
+    return comment;
   }
 }

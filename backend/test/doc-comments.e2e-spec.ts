@@ -6,6 +6,7 @@ import * as bcrypt from 'bcryptjs';
 import { AppModule } from '../src/app.module';
 import { getRepositoryToken } from '@nestjs/typeorm';
 import { User, UserRole } from '../src/users/entities/user.entity';
+import { DocComment } from '../src/doc-comments/entities/doc-comment.entity';
 
 describe('DocComments (e2e)', () => {
   let app: INestApplication;
@@ -20,7 +21,12 @@ describe('DocComments (e2e)', () => {
     await (app as any).getHttpAdapter().getInstance().ready();
 
     const userRepo = moduleRef.get(getRepositoryToken(User));
-    await userRepo.delete({ email: 'doctest@example.com' });
+    const commentRepo = moduleRef.get(getRepositoryToken(DocComment));
+    const existing = await userRepo.findOne({ where: { email: 'doctest@example.com' } });
+    if (existing) {
+      await commentRepo.delete({ author: { id: existing.id } });
+      await userRepo.delete({ id: existing.id });
+    }
     await userRepo.save({ email: 'doctest@example.com', passwordHash: await bcrypt.hash('pass123', 10), name: 'Doc Tester', role: UserRole.MEMBER });
     const loginRes = await request(app.getHttpServer()).post('/api/auth/login').send({ email: 'doctest@example.com', password: 'pass123' });
     token = loginRes.body.access_token;
