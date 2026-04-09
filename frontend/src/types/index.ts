@@ -60,6 +60,7 @@ export interface Epic {
 export interface CreateEpicInput {
   title: string;
   description?: string;
+  status?: 'open' | 'closed';
 }
 
 // ─── Sprints ─────────────────────────────────────────────────────────────────
