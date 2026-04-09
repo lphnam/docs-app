@@ -5,6 +5,9 @@ import { AuthModule } from './auth/auth.module';
 import { DocsModule } from './docs/docs.module';
 import { DocCommentsModule } from './doc-comments/doc-comments.module';
 import { TicketsModule } from './tickets/tickets.module';
+import { EpicsModule } from './epics/epics.module';
+import { SprintsModule } from './sprints/sprints.module';
+import { LabelsModule } from './labels/labels.module';
 import { User } from './users/entities/user.entity';
 import { Epic } from './epics/entities/epic.entity';
 import { Sprint } from './sprints/entities/sprint.entity';
@@ -35,6 +38,9 @@ import { DocComment } from './doc-comments/entities/doc-comment.entity';
     DocsModule,
     DocCommentsModule,
     TicketsModule,
+    EpicsModule,
+    SprintsModule,
+    LabelsModule,
   ],
 })
 export class AppModule {}
