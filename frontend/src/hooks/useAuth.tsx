@@ -1,8 +1,10 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router-dom';
 import { authApi } from '@/lib/api';
 
 export function useAuth() {
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
 
   const { data: user, isLoading } = useQuery({
     queryKey: ['me'],
@@ -23,12 +25,8 @@ export function useAuth() {
 
   const logout = () => {
     localStorage.removeItem('access_token');
-    // setQueryData triggers a synchronous observer update so ProtectedRoute
-    // re-renders immediately with user=undefined and navigates to /login.
-    // queryClient.clear() alone is delayed and leaves the old cached user
-    // visible until the next render cycle.
-    queryClient.setQueryData(['me'], undefined);
-    queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
+    queryClient.clear();
+    navigate('/login', { replace: true });
   };
 
   return {
