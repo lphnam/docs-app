@@ -4,6 +4,8 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from './ThemeToggle';
 import { useAuth } from '@/hooks/useAuth';
+import { useDocs } from '@/hooks/useDocs';
+import { DocTree } from '@/components/docs/DocTree';
 
 const projectLinks = [
   { to: '/board', label: 'Board', icon: Kanban },
@@ -16,6 +18,7 @@ export function LeftSidebar() {
   const { logout, user } = useAuth();
   const location = useLocation();
   const isDocsActive = location.pathname.startsWith('/docs');
+  const { tree } = useDocs();
 
   return (
     <div className="flex flex-col h-full py-3">
@@ -39,6 +42,11 @@ export function LeftSidebar() {
           <FileText className="h-4 w-4" />
           Docs
         </NavLink>
+        {isDocsActive && tree && (
+          <div className="mt-1 ml-1 max-h-72 overflow-y-auto">
+            <DocTree nodes={tree} />
+          </div>
+        )}
       </div>
 
       {/* Project section */}
