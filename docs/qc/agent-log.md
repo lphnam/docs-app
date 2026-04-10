@@ -34,3 +34,28 @@
 **Type:** request
 **Task:** Execution kickoff
 **Message:** Dispatching parallel tracks. Track 1 (Backend Dev): Task 1 — CORS fix + health endpoint. Track 2 (DevOps): Task 2 — self-hosted runner. Status Sync and Integration QC gate on both tracks completing.
+
+## [2026-04-10] Backend Dev → Orchestrator
+**Type:** resolution
+**Task:** Task 1 — Fix CORS + Health Endpoint
+**Message:** Implemented. main.ts: enableCors methods array complete, GET /api/health added via httpAdapter. auth.e2e-spec.ts: beforeAll mirrors prod bootstrap, 2 new e2e tests added. All 21 e2e tests pass (5 suites). Commit: 8e47eba.
+
+## [2026-04-10] Spec Reviewer → Orchestrator
+**Type:** approval
+**Task:** Task 1 — Fix CORS + Health Endpoint
+**Message:** All 6 spec requirements verified by reading actual code. CORS methods correct, health endpoint present, e2e tests match spec, beforeAll mirrors production bootstrap, commit body contains Closes BUG-BE-01. ✅ Spec compliant.
+
+## [2026-04-10] Code Reviewer → Orchestrator
+**Type:** approval
+**Task:** Task 1 — Fix CORS + Health Endpoint
+**Message:** Approved for merge. No critical issues. Important finding: bootstrap duplication in auth.e2e-spec.ts beforeAll vs other spec files — plan-level concern, not a deviation. Recommend extracting createTestApp() helper before next e2e spec is added. Two minor suggestions (inline comment on CORS test, health controller pattern). Functionally correct. ✅ Approved.
+
+## [2026-04-10] DevOps Agent → Orchestrator
+**Type:** resolution
+**Task:** Task 2 — Self-Hosted Runner
+**Message:** Runner installed and started via LaunchAgent (no sudo required on macOS). Name: local-docker-runner. Labels: self-hosted, local, docker. PID 28589. Service plist at ~/Library/LaunchAgents/actions.runner.lphnam-docs-app.local-docker-runner.plist. Status: running.
+
+## [2026-04-10] Code Reviewer → Orchestrator
+**Type:** approval
+**Task:** Task 2 — Self-Hosted Runner
+**Message:** Runner online with correct labels [self-hosted, local, docker]. No repo code changes. CD workflow can now execute. ✅ Approved.

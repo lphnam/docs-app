@@ -22,14 +22,14 @@ services:
       context: ../backend
       dockerfile: ../docker/Dockerfile.backend
     container_name: docs-app-backend
+    env_file:
+      - ../backend/.env
     environment:
       DB_HOST: db
       DB_PORT: 5432
       DB_NAME: docs_app
       DB_USER: postgres
       DB_PASSWORD: ${DB_PASSWORD:-secret123}
-      JWT_SECRET: ${JWT_SECRET}
-      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5173}
       DOCS_PATH: /app/docs
     volumes:
       - ../../platform/docs:/app/docs:ro

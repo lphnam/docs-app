@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/select';
 import { LabelBadge } from './LabelBadge';
 import { formatDate } from '@/lib/utils';
-import type { Ticket, TicketActivity } from '@/types';
+import type { Ticket, TicketActivity, UpdateTicketInput } from '@/types';
 
 interface TicketDetailProps {
   ticket: Ticket;
@@ -23,7 +23,7 @@ export function TicketDetail({ ticket, activity }: TicketDetailProps) {
   const { sprints } = useSprints();
   const { labels } = useLabels();
 
-  const update = (patch: Parameters<typeof updateTicket>[0]) =>
+  const update = (patch: UpdateTicketInput) =>
     updateTicket({ id: ticket.id, ...patch });
 
   return (
