@@ -59,3 +59,13 @@
 **Type:** approval
 **Task:** Task 2 — Self-Hosted Runner
 **Message:** Runner online with correct labels [self-hosted, local, docker]. No repo code changes. CD workflow can now execute. ✅ Approved.
+
+## [2026-04-10] Integration QC → Orchestrator
+**Type:** approval
+**Task:** Integration QC
+**Message:** Full stack passes all 8 smoke tests. Health OK. Auth OK. Docs API OK. PATCH/DELETE unblocked. 7 Docker/frontend bugs found and fixed (commit 3d1959b). Stack is fully operational. ✅ v1 PASS.
+
+## [2026-04-10] Status Sync → Manager
+**Type:** resolution
+**Task:** docs-app v1 completion
+**Message:** project-status.md synced. All 27 tasks done (Backend 9/9, Frontend 11/11, DevOps 7/7). 0 open bugs. v1 COMPLETE.
