@@ -13,8 +13,20 @@ describe('Auth (e2e)', () => {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = moduleRef.createNestApplication<NestFastifyApplication>(new FastifyAdapter());
+    app.enableCors({
+      origin: 'http://localhost:5173',
+      methods: ['GET', 'HEAD', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+      credentials: true,
+    });
     app.useGlobalPipes(new ValidationPipe({ whitelist: true }));
     app.setGlobalPrefix('api');
+
+    // Health endpoint for CD pipeline
+    const httpAdapter = app.getHttpAdapter();
+    httpAdapter.get('/api/health', (_req: any, reply: any) => {
+      reply.send({ status: 'ok' });
+    });
+
     await app.init();
     await (app as any).getHttpAdapter().getInstance().ready();
 
@@ -56,5 +68,24 @@ describe('Auth (e2e)', () => {
       .set('Authorization', `Bearer ${token}`);
     expect(res.status).toBe(200);
     expect(res.body.email).toBe('test@example.com');
+  });
+
+  it('OPTIONS preflight allows PATCH and DELETE', async () => {
+    const res = await request(app.getHttpServer())
+      .options('/api/auth/login')
+      .set('Origin', 'http://localhost:5173')
+      .set('Access-Control-Request-Method', 'PATCH')
+      .set('Access-Control-Request-Headers', 'authorization,content-type');
+    // Fastify CORS returns 204 for preflight
+    expect(res.status).toBe(204);
+    const methods = res.headers['access-control-allow-methods'] || '';
+    expect(methods).toContain('PATCH');
+    expect(methods).toContain('DELETE');
+  });
+
+  it('GET /api/health returns ok', async () => {
+    const res = await request(app.getHttpServer()).get('/api/health');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
   });
 });
