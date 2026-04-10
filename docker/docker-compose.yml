@@ -1,0 +1,53 @@
+version: '3.9'
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: docs-app-db
+    environment:
+      POSTGRES_DB: docs_app
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-secret123}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: docs-app-backend
+    env_file:
+      - ../backend/.env
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: docs_app
+      DB_USER: postgres
+      DB_PASSWORD: ${DB_PASSWORD:-secret123}
+      DOCS_PATH: /app/docs
+    volumes:
+      - ../../platform/docs:/app/docs:ro
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: docs-app-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:
